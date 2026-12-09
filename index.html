@@ -1,301 +1,382 @@
 <!DOCTYPE html>
-<html lang="ka">
+<html lang="ka" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>სსიპ — ხონის მუნიციპალიტეტის სოფელ გუბის საჯარო სკოლა | RoboMind</title>
+  <meta name="description" content="ხონის მუნიციპალიტეტის სოფელ გუბის საჯარო სკოლა — სიახლეები, დოკუმენტები და სასკოლო კლუბები" />
+  <title>სსიპ — ხონის მუნიციპალიტეტის სოფელ გუბის საჯარო სკოლა</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50:'#eff4ff', 100:'#dbe6fe', 200:'#bfd3fe', 600:'#2751c4', 700:'#1e429f', 800:'#1a3680', 900:'#14275e', 950:'#0c1a42' },
+            gold: { 100:'#fef3c7', 400:'#fbbf24', 500:'#f59e0b', 600:'#d97706' }
+          }
+        }
+      }
+    }
+  </script>
   <style>
     * { font-family: 'Noto Sans Georgian', sans-serif; }
-    body { background-color: #f8fafc; color: #0f172a; }
-    .bento-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
+    body { background: #f6f7fb; color: #0f172a; }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e5e8f0;
       border-radius: 1.25rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
-    .bento-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.08);
-      border-color: #cbd5e1;
+    .card-hover:hover { transform: translateY(-3px); box-shadow: 0 16px 32px -12px rgba(20, 39, 94, .18); border-color: #c9d3ea; }
+
+    .hero-bg {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(251,191,36,.18), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(96,165,250,.22), transparent 45%),
+        linear-gradient(135deg, #0c1a42 0%, #1a3680 55%, #14275e 100%);
     }
-    .line-clamp-3 {
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+    .hero-grid::before {
+      content: ""; position: absolute; inset: 0; opacity: .07; pointer-events: none;
+      background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: linear-gradient(to bottom right, #000, transparent 75%);
+      -webkit-mask-image: linear-gradient(to bottom right, #000, transparent 75%);
+    }
+
+    .line-clamp-3 { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+    .line-clamp-2 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+
+    .skeleton { background: linear-gradient(90deg,#eceff5 25%,#f6f7fb 50%,#eceff5 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+
+    .fade-up { animation: fadeUp .45s ease both; }
+    @keyframes fadeUp { from { opacity:0; transform: translateY(10px);} to { opacity:1; transform:none; } }
+
+    .pill-active { background:#1e429f; color:#fff; border-color:#1e429f; }
+    :focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
+
+    .dept-body { display:grid; grid-template-rows:0fr; transition: grid-template-rows .3s ease; }
+    .dept-body.open { grid-template-rows:1fr; }
+    .dept-body > div { overflow:hidden; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col antialiased">
 
-  <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+  <a href="#posts-section" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow">მთავარ შინაარსზე გადასვლა</a>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-blue-700 text-white flex items-center justify-center font-bold text-lg shadow-sm">
-          გს
+      <a href="#" class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-brand-700 to-brand-900 text-gold-400 flex items-center justify-center font-extrabold shadow-sm">გს</div>
+        <div class="min-w-0">
+          <p class="text-[13px] sm:text-sm font-bold text-slate-900 leading-tight truncate">ხონის მუნიციპალიტეტის სოფელ გუბის საჯარო სკოლა</p>
+          <p class="text-[11px] text-slate-500 truncate">ციფრული საგანმანათლებლო პორტალი</p>
         </div>
-        <div>
-          <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">
-            სსიპ — ხონის მუნიციპალიტეტის სოფელ გუბის საჯარო სკოლა
-          </h1>
-          <p class="text-xs text-slate-500">ციფრული საგანმანათლებლო პორტალი &amp; კლუბი RoboMind</p>
-        </div>
-      </div>
+      </a>
 
-      <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-sm font-medium">
-        <button onclick="filterCategory('all')" id="nav-all" class="nav-btn px-3.5 py-1.5 rounded-lg bg-white text-blue-700 shadow-sm">მთავარი</button>
-        <button onclick="filterCategory('news')" id="nav-news" class="nav-btn px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">სიახლეები</button>
-        <button onclick="filterCategory('club')" id="nav-club" class="nav-btn px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">🤖 RoboMind</button>
-        <button onclick="filterCategory('doc')" id="nav-doc" class="nav-btn px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">დოკუმენტები</button>
-        <button onclick="scrollToSection('departments-section')" class="px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">კათედრები</button>
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium" aria-label="მთავარი ნავიგაცია">
+        <button data-nav="all" class="nav-btn px-3.5 py-2 rounded-lg">მთავარი</button>
+        <button data-nav="news" class="nav-btn px-3.5 py-2 rounded-lg">სიახლეები</button>
+        <button data-nav="club" class="nav-btn px-3.5 py-2 rounded-lg">კლუბები</button>
+        <button data-nav="doc" class="nav-btn px-3.5 py-2 rounded-lg">დოკუმენტები</button>
+        <button data-scroll="about-section" data-sec="about-section" class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-brand-700 hover:bg-brand-50">სკოლის შესახებ</button>
+        <button data-scroll="departments-section" class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-brand-700 hover:bg-brand-50">კათედრები</button>
+        <button data-scroll="contact-section" data-sec="contact-section" class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-brand-700 hover:bg-brand-50">კონტაქტი</button>
       </nav>
+
+      <button id="menu-btn" class="md:hidden w-10 h-10 rounded-lg border border-slate-200 flex items-center justify-center text-slate-700" aria-label="მენიუ" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
 
-    <!-- Mobile Nav -->
-    <div class="md:hidden flex items-center gap-1.5 px-4 py-2 overflow-x-auto border-t border-slate-100 bg-slate-50/70 text-xs font-medium">
-      <button onclick="filterCategory('all')" class="px-3 py-1.5 rounded-lg bg-blue-700 text-white shrink-0">ყველა</button>
-      <button onclick="filterCategory('news')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 shrink-0">სიახლეები</button>
-      <button onclick="filterCategory('club')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 shrink-0">🤖 RoboMind</button>
-      <button onclick="filterCategory('doc')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 shrink-0">დოკუმენტები</button>
-      <button onclick="scrollToSection('departments-section')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 shrink-0">კათედრები</button>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 py-3 grid grid-cols-2 gap-2 text-sm font-medium">
+      <button data-nav="all" class="nav-btn px-3 py-2.5 rounded-lg border border-slate-200 text-left">მთავარი</button>
+      <button data-nav="news" class="nav-btn px-3 py-2.5 rounded-lg border border-slate-200 text-left">სიახლეები</button>
+      <button data-nav="club" class="nav-btn px-3 py-2.5 rounded-lg border border-slate-200 text-left">კლუბები</button>
+      <button data-nav="doc" class="nav-btn px-3 py-2.5 rounded-lg border border-slate-200 text-left">დოკუმენტები</button>
+      <button data-scroll="about-section" data-sec="about-section" class="px-3 py-2.5 rounded-lg border border-slate-200 text-left">სკოლის შესახებ</button>
+      <button data-scroll="departments-section" class="px-3 py-2.5 rounded-lg border border-slate-200 text-left">კათედრები</button>
+      <button data-scroll="contact-section" data-sec="contact-section" class="px-3 py-2.5 rounded-lg border border-slate-200 text-left">კონტაქტი</button>
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
 
-    <!-- Modular Bento Hero -->
+    <!-- Hero -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <div class="lg:col-span-8 bento-card p-6 sm:p-8 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white border-0 flex flex-col justify-between">
-        <div class="space-y-4">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-medium">
-            ოფიციალური სასკოლო პორტალი
+      <div class="lg:col-span-7 relative overflow-hidden hero-bg hero-grid rounded-[1.5rem] p-7 sm:p-10 text-white flex flex-col justify-between min-h-[340px]">
+        <div class="relative space-y-5">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-gold-100 text-xs font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span> ოფიციალური სასკოლო პორტალი
           </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug">
-            სსიპ — ხონის მუნიციპალიტეტის სოფელ გუბის საჯარო სკოლა
+          <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+            გუბის საჯარო სკოლა — <span class="text-gold-400">ცოდნა, შემოქმედება,</span> მომავალი
           </h2>
-          <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-            თანამედროვე სასწავლო გარემო, ინოვაციური STEAM მიდგომები, სასკოლო პროექტები, საჯარო დოკუმენტაცია და რობოტიკისა და პროგრამირების კლუბი „RoboMind“.
+          <p class="text-blue-100/90 text-sm sm:text-base max-w-xl leading-relaxed">
+            თანამედროვე სასწავლო გარემო, STEAM მიდგომები, სასკოლო პროექტები, საჯარო დოკუმენტაცია და სასკოლო კლუბები.
           </p>
         </div>
-        <div class="pt-6 mt-6 border-t border-white/10 flex flex-wrap gap-3">
-          <button onclick="filterCategory('news')" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition">
-            სასკოლო სიახლეები
-          </button>
-          <button onclick="filterCategory('club')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition">
-            კლუბი RoboMind
-          </button>
-          <button onclick="filterCategory('doc')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition">
-            საჯარო ინფორმაცია
-          </button>
+        <div class="relative pt-7 flex flex-wrap gap-3">
+          <button data-nav="news" data-go="posts-section" class="px-5 py-3 rounded-xl bg-gold-400 hover:bg-gold-500 text-brand-950 text-sm font-bold transition shadow-lg shadow-black/10">სასკოლო სიახლეები</button>
+          <button data-nav="club" data-go="posts-section" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold transition">სასკოლო კლუბები</button>
+          <button data-nav="doc" data-go="posts-section" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold transition">საჯარო ინფორმაცია</button>
         </div>
       </div>
 
-      <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
-        <div class="bento-card p-6 bg-gradient-to-br from-emerald-50 to-teal-50/60 border-emerald-200/80 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">STEAM &amp; რობოტიკა</span>
-              <span class="text-2xl">🤖</span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900 mt-3">კლუბი „RoboMind“</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-              ალგორითმული აზროვნება, MakeCode Arcade თამაშების შექმნა, მიკროკონტროლერები და საინჟინრო მოდელირება.
-            </p>
+      <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
+        <!-- Latest news (filled dynamically) -->
+        <div id="featured-card" class="card p-5 flex flex-col justify-between">
+          <div class="space-y-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-1 rounded-lg">ბოლო სიახლე</span>
+            <div class="skeleton h-5 w-4/5 rounded"></div>
+            <div class="skeleton h-3 w-full rounded"></div>
+            <div class="skeleton h-3 w-2/3 rounded"></div>
           </div>
-          <button onclick="filterCategory('club')" class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:text-emerald-800">
-            კლუბის აქტივობები →
-          </button>
         </div>
 
-        <div class="bento-card p-6 flex flex-col justify-between">
+        <div class="card card-hover p-5 bg-gradient-to-br from-emerald-50 to-teal-50 border-emerald-200/70 flex flex-col justify-between">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">სწრაფი ბმულები</span>
-            <div class="mt-3 space-y-2 text-sm">
-              <a href="https://eschool.emis.ge" target="_blank" rel="noopener" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 text-slate-700 font-medium">
-                <span>ელექტრონული ჟურნალი (eSchool)</span>
-                <span class="text-slate-400">↗</span>
-              </a>
-              <a href="https://mes.gov.ge" target="_blank" rel="noopener" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 text-slate-700 font-medium">
-                <span>განათლების სამინისტრო</span>
-                <span class="text-slate-400">↗</span>
-              </a>
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">სასკოლო კლუბები</span>
+              <span class="text-2xl" aria-hidden="true">🎯</span>
             </div>
+            <h3 class="text-lg font-bold mt-3">ჩვენი კლუბები</h3>
+            <p id="clubs-desc" class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">მოსწავლეთა ინტერესებზე მორგებული კლუბები და შემოქმედებითი აქტივობები.</p>
+            <div id="clubs-chips" class="flex flex-wrap gap-1.5 mt-3"></div>
           </div>
+          <button data-nav="club" data-go="posts-section" class="mt-4 text-left text-sm font-semibold text-emerald-700 hover:text-emerald-900">კლუბების აქტივობები →</button>
         </div>
       </div>
     </section>
 
-    <!-- Admin Control Bar (Visible only when logged in) -->
-    <section id="admin-panel" class="hidden bento-card p-5 bg-amber-50/70 border-amber-200 flex flex-wrap items-center justify-between gap-4">
+    <!-- Quick links -->
+    <section aria-label="სწრაფი ბმულები" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <a href="https://eschool.emis.ge" target="_blank" rel="noopener" class="card card-hover p-4 flex items-center gap-4">
+        <span class="w-11 h-11 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center text-xl">📒</span>
+        <span class="flex-1"><span class="block text-sm font-bold">ელექტრონული ჟურნალი</span><span class="block text-xs text-slate-500">eSchool — შეფასებები და დავალებები</span></span>
+        <span class="text-slate-400">↗</span>
+      </a>
+      <a href="https://mes.gov.ge" target="_blank" rel="noopener" class="card card-hover p-4 flex items-center gap-4">
+        <span class="w-11 h-11 rounded-xl bg-gold-100 text-gold-600 flex items-center justify-center text-xl">🏛️</span>
+        <span class="flex-1"><span class="block text-sm font-bold">განათლების სამინისტრო</span><span class="block text-xs text-slate-500">mes.gov.ge — ოფიციალური ინფორმაცია</span></span>
+        <span class="text-slate-400">↗</span>
+      </a>
+    </section>
+
+    <!-- Admin bar -->
+    <section id="admin-panel" class="hidden card p-5 bg-amber-50 border-amber-200 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <span class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center font-bold">⚙️</span>
+        <span class="w-10 h-10 rounded-xl bg-gold-500 text-white flex items-center justify-center">⚙️</span>
         <div>
-          <h3 class="text-sm font-bold text-slate-900">ადმინისტრატორის რეჟიმი აქტიურია</h3>
-          <p class="text-xs text-slate-600">შეგიძლიათ დაამატოთ, შეცვალოთ ან წაშალოთ პოსტები და ატვირთოთ ფოტოალბომები.</p>
+          <h3 class="text-sm font-bold">ადმინისტრატორის რეჟიმი აქტიურია</h3>
+          <p class="text-xs text-slate-600">შეგიძლიათ დაამატოთ, შეცვალოთ ან წაშალოთ ჩანაწერები და ატვირთოთ ფოტოები.</p>
         </div>
       </div>
       <div class="flex items-center gap-2.5">
-        <button onclick="openPostModal()" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold shadow-sm transition">
-          + ახალი ჩანაწერი
-        </button>
-        <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-medium transition">
-          გასვლა
-        </button>
+        <button id="btn-new-post" class="px-4 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-sm transition">+ ახალი ჩანაწერი</button>
+        <button id="btn-logout" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-medium transition">გასვლა</button>
       </div>
     </section>
 
-    <!-- Posts Section -->
-    <section id="posts-section" class="space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <!-- Posts -->
+    <section id="posts-section" class="space-y-6 scroll-mt-24">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <h2 id="section-title" class="text-xl sm:text-2xl font-bold text-slate-900">ყველა სიახლე და განცხადება</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">დალაგებულია ქრონოლოგიურად (უახლესი თარიღის მიხედვით)</p>
+          <h2 id="section-title" class="text-xl sm:text-2xl font-extrabold">ყველა სიახლე და განცხადება</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">უახლესი ჩანაწერები პირველია</p>
         </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <input type="text" id="search-input" oninput="renderPosts()" placeholder="ძიება სათაურით ან ტექსტით..."
-            class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-64">
+        <div class="relative w-full lg:w-80">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="search-input" placeholder="ძიება სათაურით ან ტექსტით..." aria-label="ძიება"
+            class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-600">
         </div>
       </div>
 
-      <!-- Loading / Status -->
-      <div id="loading-indicator" class="bento-card p-10 text-center text-slate-500 text-sm">
-        იტვირთება მონაცემები ბაზიდან...
-      </div>
+      <!-- Filter pills -->
+      <div id="filter-pills" class="flex flex-wrap gap-2 text-sm font-medium" role="tablist"></div>
 
-      <!-- Bento Posts Grid -->
       <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </section>
 
-    <!-- Collapsible Academic Departments (Without teacher names) -->
-    <section id="departments-section" class="space-y-4 pt-4">
-      <div>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">საგნობრივი კათედრები</h2>
-        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">სკოლაში მოქმედი აკადემიური მიმართულებები და საგნობრივი ჯგუფები</p>
+      <div id="load-more-wrap" class="hidden text-center pt-2">
+        <button id="load-more" class="px-6 py-3 rounded-xl bg-white border border-slate-300 hover:border-brand-600 hover:text-brand-700 text-sm font-semibold transition">მეტის ჩვენება</button>
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="departments-container"></div>
     </section>
 
+    <!-- Gallery (auto-built from post photos) -->
+    <section id="gallery-section" class="hidden space-y-5 scroll-mt-24">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">ფოტოგალერეა</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">სკოლის ცხოვრება ფოტოებში</p>
+      </div>
+      <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
+    </section>
+
+    <!-- Achievements -->
+    <section id="achievements-section" class="hidden space-y-5 scroll-mt-24">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">მიღწევები</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">ოლიმპიადები, კონკურსები და მოსწავლეთა წარმატებები</p>
+      </div>
+      <div id="achievements-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- About -->
+    <section id="about-section" class="hidden scroll-mt-24">
+      <div class="card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-3">
+          <h2 class="text-xl sm:text-2xl font-extrabold">სკოლის შესახებ</h2>
+          <p id="about-text" class="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line"></p>
+        </div>
+        <div id="about-stats" class="grid grid-cols-2 gap-3 content-start"></div>
+      </div>
+    </section>
+
+    <!-- Schedule -->
+    <section id="schedule-section" class="hidden space-y-5 scroll-mt-24">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">გაკვეთილების განრიგი</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">ზარების განრიგი და გაკვეთილების ცხრილი</p>
+      </div>
+      <div class="card p-5 sm:p-6 space-y-4">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left" id="bells-table"></table>
+        </div>
+        <div id="schedule-link-wrap" class="hidden">
+          <a id="schedule-link" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-50 text-brand-700 hover:bg-brand-100 text-sm font-semibold transition">გაკვეთილების ცხრილის ნახვა ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Departments -->
+    <section id="departments-section" class="space-y-5 scroll-mt-24">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">საგნობრივი კათედრები</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">სკოლაში მოქმედი აკადემიური მიმართულებები</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start" id="departments-container"></div>
+    </section>
+    <!-- Contact -->
+    <section id="contact-section" class="hidden space-y-5 scroll-mt-24">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">კონტაქტი</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">დაგვიკავშირდით</p>
+      </div>
+      <div id="contact-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
   </main>
 
   <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 mt-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
-      <div>
-        <p class="font-semibold text-slate-800">სსიპ — ხონის მუნიციპალიტეტის სოფელ გუბის საჯარო სკოლა</p>
-        <p class="mt-0.5">იმერეთი, ხონის მუნიციპალიტეტი, სოფელი გუბი</p>
+  <footer class="bg-brand-950 text-blue-100 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid gap-8 md:grid-cols-3 text-sm">
+      <div class="md:col-span-2 space-y-2">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/10 text-gold-400 flex items-center justify-center font-extrabold">გს</div>
+          <p class="font-bold text-white">სსიპ — ხონის მუნიციპალიტეტის სოფელ გუბის საჯარო სკოლა</p>
+        </div>
+        <p class="text-blue-200/80">იმერეთი, ხონის მუნიციპალიტეტი, სოფელი გუბი</p>
       </div>
-      <div class="flex items-center gap-4">
-        <span>© 2026 ყველა უფლება დაცულია</span>
-        <button onclick="promptAdminLogin()" class="text-slate-400 hover:text-blue-700 transition font-medium">
-          ადმინ პანელი
-        </button>
+      <div class="space-y-2 md:text-right">
+        <p class="text-blue-200/80">© 2026 ყველა უფლება დაცულია</p>
+        <button id="btn-admin" class="text-blue-300/60 hover:text-gold-400 transition text-xs">ადმინ პანელი</button>
       </div>
     </div>
   </footer>
 
-  <!-- Post View / Gallery Lightbox Modal -->
-  <div id="view-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
-      <div class="sticky top-0 bg-white/95 backdrop-blur px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+  <button id="to-top" class="hidden fixed bottom-5 right-5 z-30 w-11 h-11 rounded-full bg-brand-700 text-white shadow-lg hover:bg-brand-800 transition" aria-label="ზემოთ">↑</button>
+
+  <!-- View modal -->
+  <div id="view-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 bg-white/95 backdrop-blur px-6 py-4 border-b border-slate-100 flex items-center justify-between z-10">
         <div class="flex items-center gap-2">
-          <span id="view-badge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700"></span>
+          <span id="view-badge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700"></span>
           <span id="view-date" class="text-xs text-slate-500"></span>
         </div>
-        <button onclick="closeViewModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500 text-lg">✕</button>
+        <button data-close="view-modal" class="w-9 h-9 rounded-lg hover:bg-slate-100 text-slate-500 text-lg" aria-label="დახურვა">✕</button>
       </div>
       <div class="p-6 space-y-5">
-        <h3 id="view-title" class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug"></h3>
+        <h3 id="view-title" class="text-xl sm:text-2xl font-extrabold leading-snug"></h3>
         <div id="view-content" class="text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-line"></div>
         <div id="view-link-wrap" class="hidden">
-          <a id="view-link" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 text-sm font-semibold transition">
-            ბმულის გახსნა ↗
-          </a>
+          <a id="view-link" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-50 text-brand-700 hover:bg-brand-100 text-sm font-semibold transition">ბმულის გახსნა ↗</a>
         </div>
-        <div id="view-gallery" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2"></div>
+        <div id="view-gallery" class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2"></div>
       </div>
     </div>
   </div>
 
-  <!-- Add / Edit Post Modal -->
-  <div id="post-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+  <!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-[55] hidden bg-black/90 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <button id="lb-close" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl" aria-label="დახურვა">✕</button>
+    <button id="lb-prev" class="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl" aria-label="წინა">‹</button>
+    <img id="lb-img" src="" alt="" class="max-h-[88vh] max-w-full rounded-lg object-contain">
+    <button id="lb-next" class="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl" aria-label="შემდეგი">›</button>
+    <span id="lb-count" class="absolute bottom-4 text-white/80 text-sm"></span>
+  </div>
+
+  <!-- Add / Edit modal -->
+  <div id="post-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
       <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-        <h3 id="modal-heading" class="text-lg font-bold text-slate-900">ახალი ჩანაწერის დამატება</h3>
-        <button onclick="closePostModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500">✕</button>
+        <h3 id="modal-heading" class="text-lg font-bold">ახალი ჩანაწერის დამატება</h3>
+        <button data-close="post-modal" class="w-9 h-9 rounded-lg hover:bg-slate-100 text-slate-500" aria-label="დახურვა">✕</button>
       </div>
 
-      <form id="post-form" onsubmit="handleFormSubmit(event)" class="p-6 space-y-4">
+      <form id="post-form" class="p-6 space-y-4">
         <input type="hidden" id="edit-id" value="">
-
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">კატეგორია *</label>
-            <select id="post-category" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+            <label for="post-category" class="block text-xs font-semibold text-slate-700 mb-1">კატეგორია *</label>
+            <select id="post-category" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
               <option value="news">სასკოლო სიახლე (news)</option>
-              <option value="club">კლუბი RoboMind (club)</option>
+              <option value="club">სასკოლო კლუბი (club)</option>
               <option value="doc">დოკუმენტი / რესურსი (doc)</option>
             </select>
           </div>
-
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">ქვეკატეგორია / თეგი</label>
-            <input type="text" id="post-subcategory" placeholder="მაგ: ღონისძიება, RoboMind, პროექტი"
-              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            <label for="post-subcategory" class="block text-xs font-semibold text-slate-700 mb-1">ქვეკატეგორია / თეგი</label>
+            <input type="text" id="post-subcategory" placeholder="მაგ: ღონისძიება, პროექტი" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm">
           </div>
         </div>
-
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-slate-700 mb-1">სათაური *</label>
-            <input type="text" id="post-title" required placeholder="შეიყვანეთ სათაური"
-              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            <label for="post-title" class="block text-xs font-semibold text-slate-700 mb-1">სათაური *</label>
+            <input type="text" id="post-title" required placeholder="შეიყვანეთ სათაური" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm">
           </div>
-
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">თარიღი *</label>
-            <input type="date" id="post-date" required
-              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            <label for="post-date" class="block text-xs font-semibold text-slate-700 mb-1">თარიღი *</label>
+            <input type="date" id="post-date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm">
           </div>
         </div>
-
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">ტექსტი / აღწერა *</label>
-          <textarea id="post-content" rows="4" required placeholder="პოსტის სრული ტექსტი..."
-            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+          <label for="post-content" class="block text-xs font-semibold text-slate-700 mb-1">ტექსტი / აღწერა *</label>
+          <textarea id="post-content" rows="5" required placeholder="პოსტის სრული ტექსტი..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
         </div>
-
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">დამატებითი ბმული (არასავალდებულო)</label>
-          <input type="url" id="post-link" placeholder="https://..."
-            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+          <label for="post-link" class="block text-xs font-semibold text-slate-700 mb-1">დამატებითი ბმული (არასავალდებულო)</label>
+          <input type="url" id="post-link" placeholder="https://..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm">
         </div>
-
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">არსებული ფოტოების ბმულები (მძიმით გამოყოფილი)</label>
-          <input type="text" id="post-existing-images" placeholder="https://..."
-            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-600">
+          <label for="post-existing-images" class="block text-xs font-semibold text-slate-700 mb-1">არსებული ფოტოების ბმულები (მძიმით გამოყოფილი)</label>
+          <input type="text" id="post-existing-images" placeholder="https://..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-600">
         </div>
-
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">ახალი ფოტოების ატვირთვა (შეგიძლიათ აირჩიოთ რამდენიმე)</label>
+          <label for="post-files" class="block text-xs font-semibold text-slate-700 mb-1">ახალი ფოტოების ატვირთვა (რამდენიმე შეიძლება)</label>
           <input type="file" id="post-files" accept="image/*" multiple
-            class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+            class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100">
         </div>
-
         <div class="pt-3 flex items-center justify-end gap-2 border-t border-slate-100">
-          <button type="button" onclick="closePostModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50">
-            გაუქმება
-          </button>
-          <button type="submit" id="submit-btn" class="px-5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold transition">
-            შენახვა
-          </button>
+          <button type="button" data-close="post-modal" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50">გაუქმება</button>
+          <button type="submit" id="submit-btn" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold transition">შენახვა</button>
         </div>
       </form>
     </div>
@@ -304,298 +385,503 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxH4LVM31ykhltgnsXycZgCysE90-xmejrVY6jHhmJUsQwk-UO0_3NqIv0bBeEO1tkf/exec";
     const ADMIN_PIN_CODE = "2026";
+    const PAGE_SIZE = 9;
+
+    const CATEGORIES = {
+      all:  { label: "ყველა",        title: "ყველა სიახლე და განცხადება" },
+      news: { label: "სიახლეები",    title: "სასკოლო სიახლეები და ღონისძიებები", badge: "bg-brand-50 text-brand-700",      grad: "from-brand-700 to-brand-900", icon: "📰" },
+      club: { label: "კლუბები",      title: "სასკოლო კლუბები და აქტივობები", badge: "bg-emerald-50 text-emerald-700", grad: "from-emerald-600 to-teal-700", icon: "🎯" },
+      doc:  { label: "დოკუმენტები",  title: "საჯარო დოკუმენტები და ელექტრონული რესურსები",  badge: "bg-purple-50 text-purple-700",   grad: "from-purple-600 to-indigo-700", icon: "📄" }
+    };
+
+    const DEPARTMENTS = [
+      { icon: "📖", title: "ქართული ენისა და ლიტერატურის კათედრა", desc: "სახელმწიფო ენის, მხატვრული ლიტერატურის, წიგნიერებისა და კრიტიკული აზროვნების განვითარება დაწყებით, საბაზო და საშუალო საფეხურებზე." },
+      { icon: "🧮", title: "მათემატიკისა და კომპიუტერული ტექნოლოგიების კათედრა", desc: "ლოგიკური და ალგორითმული აზროვნება, ციფრული წიგნიერება, პროგრამირების საფუძვლები (Scratch, MakeCode) და STEAM ინტეგრაცია." },
+      { icon: "🌍", title: "უცხოური ენების კათედრა", desc: "ინგლისური და სხვა უცხოური ენების საკომუნიკაციო უნარების განვითარება თანამედროვე ინტერაქტიული მეთოდებით." },
+      { icon: "🔬", title: "საბუნებისმეტყველო მეცნიერებების კათედრა", desc: "ბუნებისმეტყველება, ბიოლოგია, ფიზიკა და ქიმია — კვლევითი ლაბორატორიული სამუშაოები და ეკოლოგიური ცნობიერება." },
+      { icon: "🏺", title: "საზოგადოებრივი მეცნიერებების კათედრა", desc: "ისტორია, გეოგრაფია და სამოქალაქო განათლება — დემოკრატიული ღირებულებები, კულტურული მემკვიდრეობა და სოციალური პასუხისმგებლობა." },
+      { icon: "🎨", title: "ესთეტიკური და სპორტული აღზრდის კათედრა", desc: "სახვითი და გამოყენებითი ხელოვნება, მუსიკა და ფიზიკური აღზრდა — შემოქმედებითი უნარებისა და ჯანსაღი ცხოვრების წესის ხელშეწყობა." },
+      { icon: "🎒", title: "დაწყებითი განათლების კათედრა (I–IV კლასები)", desc: "საბაზისო აკადემიური, სოციალური და შემეცნებითი უნარების ჩამოყალიბება მოსწავლეზე ორიენტირებულ გარემოში." }
+    ];
+
+    // ჩაწერეთ სკოლის კლუბების სახელები აქ, მაგალითად: ["ჭადრაკის კლუბი", "ცეკვის წრე"]
+    const CLUBS = [];
+
+    // ===== სკოლის ინფორმაცია: შეავსეთ ის, რაც გაქვთ. ცარიელი განყოფილება საიტზე არ გამოჩნდება =====
+    const SCHOOL = {
+      // „სკოლის შესახებ": ტექსტი (აბზაცების გასაყოფად გამოიყენეთ ახალი ხაზი)
+      about: "",
+      // მაგ: [{ value: "120", label: "მოსწავლე" }, { value: "18", label: "პედაგოგი" }]
+      stats: [],
+      // ზარების განრიგი, მაგ: [{ n: "1", start: "09:00", end: "09:45" }, { n: "2", start: "09:55", end: "10:40" }]
+      bells: [],
+      // ბმული გაკვეთილების ცხრილზე (PDF, Google Drive და ა.შ.)
+      scheduleUrl: "",
+      // მაგ: [{ title: "ოლიმპიადის გამარჯვებული", text: "მოკლე აღწერა", date: "2026" }]
+      achievements: [],
+      contact: {
+        phone: "",
+        email: "",
+        address: "",
+        mapUrl: "",      // Google Maps-ის ბმული
+        facebook: ""     // სკოლის Facebook გვერდი
+      }
+    };
+
+    let galleryImages = [];
 
     let allPosts = [];
     let currentFilter = "all";
+    let visibleCount = PAGE_SIZE;
     let isAdmin = sessionStorage.getItem("gubi_admin") === "true";
+    let lbImages = [], lbIndex = 0;
 
-    const DEPARTMENTS = [
-      {
-        title: "ქართული ენისა და ლიტერატურის კათედრა",
-        desc: "სახელმწიფო ენის, მხატვრული ლიტერატურის, წიგნიერებისა და კრიტიკული აზროვნების განვითარება დაწყებით, საბაზო და საშუალო საფეხურებზე."
-      },
-      {
-        title: "მათემატიკისა და კომპიუტერული ტექნოლოგიების კათედრა",
-        desc: "ლოგიკური და ალგორითმული აზროვნება, ციფრული წიგნიერება, პროგრამირების საფუძვლები (Scratch, MakeCode) და STEAM ინტეგრაცია."
-      },
-      {
-        title: "უცხოური ენების კათედრა",
-        desc: "ინგლისური და სხვა უცხოური ენების საკომუნიკაციო უნარების განვითარება თანამედროვე ინტერაქტიული მეთოდებით."
-      },
-      {
-        title: "საბუნებისმეტყველო მეცნიერებების კათედრა",
-        desc: "ბუნებისმეტყველება, ბიოლოგია, ფიზიკა და ქიმია — კვლევითი ლაბორატორიული სამუშაოები და ეკოლოგიური ცნობიერება."
-      },
-      {
-        title: "საზოგადოებრივი მეცნიერებების კათედრა",
-        desc: "ისტორია, გეოგრაფია და სამოქალაქო განათლება — დემოკრატიული ღირებულებები, კულტურული მემკვიდრეობა და სოციალური პასუხისმგებლობა."
-      },
-      {
-        title: "ესთეტიკური და სპორტული აღზრდის კათედრა",
-        desc: "სახვითი და გამოყენებითი ხელოვნება, მუსიკა და ფიზიკური აღზრდა — შემოქმედებითი უნარებისა და ჯანსაღი ცხოვრების წესის ხელშეწყობა."
-      },
-      {
-        title: "დაწყებითი განათლების კათედრა (I–IV კლასები)",
-        desc: "საბაზისო აკადემიური, სოციალური და შემეცნებითი უნარების ჩამოყალიბება მოსწავლეზე ორიენტირებულ გარემოში."
+    const $ = (id) => document.getElementById(id);
+
+    /* ---------- helpers ---------- */
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+    function safeUrl(u) {
+      const s = String(u || "").trim();
+      return /^https?:\/\//i.test(s) ? s : "";
+    }
+    function parseImages(field) {
+      if (!field) return [];
+      return String(field).split(",").map(s => s.trim()).filter(s => /^https?:\/\//i.test(s));
+    }
+    function formatDate(d) {
+      if (!d) return "";
+      const dt = new Date(String(d).slice(0, 10) + "T00:00:00");
+      if (isNaN(dt)) return String(d);
+      return dt.toLocaleDateString("ka-GE", { day: "numeric", month: "long", year: "numeric" });
+    }
+    function catInfo(post) { return CATEGORIES[post.category] || CATEGORIES.news; }
+    function lockScroll() { document.body.style.overflow = "hidden"; }
+    function unlockScroll() {
+      const open = ["view-modal", "post-modal", "lightbox"].some(id => !$(id).classList.contains("hidden"));
+      if (!open) document.body.style.overflow = "";
+    }
+
+    /* ---------- init ---------- */
+    function renderClubs() {
+      $("clubs-chips").innerHTML = CLUBS.map(c =>
+        `<span class="px-2.5 py-1 rounded-full bg-white/80 border border-emerald-200 text-emerald-800 text-xs font-medium">${escapeHtml(c)}</span>`
+      ).join("");
+    }
+
+    function updateSecNav() {
+      document.querySelectorAll("[data-sec]").forEach(b => {
+        const sec = $(b.dataset.sec);
+        b.classList.toggle("hidden", !sec || sec.classList.contains("hidden"));
+      });
+    }
+
+    function renderSections() {
+      const S = SCHOOL, C = S.contact || {};
+
+      // About
+      const hasAbout = !!(S.about && S.about.trim()) || (S.stats && S.stats.length);
+      $("about-section").classList.toggle("hidden", !hasAbout);
+      $("about-text").textContent = S.about || "";
+      $("about-stats").innerHTML = (S.stats || []).map(s => `
+        <div class="rounded-xl bg-brand-50 p-4 text-center">
+          <div class="text-2xl font-extrabold text-brand-700">${escapeHtml(s.value)}</div>
+          <div class="text-xs text-slate-600 mt-1">${escapeHtml(s.label)}</div>
+        </div>`).join("");
+
+      // Achievements
+      const ach = S.achievements || [];
+      $("achievements-section").classList.toggle("hidden", !ach.length);
+      $("achievements-grid").innerHTML = ach.map(a => `
+        <div class="card p-5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="w-10 h-10 rounded-xl bg-gold-100 text-gold-600 flex items-center justify-center text-xl" aria-hidden="true">🏆</span>
+            ${a.date ? `<span class="text-xs text-slate-400">${escapeHtml(a.date)}</span>` : ""}
+          </div>
+          <h3 class="font-bold text-base leading-snug">${escapeHtml(a.title)}</h3>
+          ${a.text ? `<p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(a.text)}</p>` : ""}
+        </div>`).join("");
+
+      // Schedule
+      const bells = S.bells || [];
+      const schedLink = safeUrl(S.scheduleUrl);
+      $("schedule-section").classList.toggle("hidden", !bells.length && !schedLink);
+      $("bells-table").innerHTML = bells.length ? `
+        <thead><tr class="text-xs text-slate-500 border-b border-slate-200">
+          <th class="py-2 pr-4 font-semibold">გაკვეთილი</th><th class="py-2 pr-4 font-semibold">დაწყება</th><th class="py-2 font-semibold">დასრულება</th>
+        </tr></thead>
+        <tbody>${bells.map(b => `
+          <tr class="border-b border-slate-100 last:border-0">
+            <td class="py-2.5 pr-4 font-semibold text-brand-700">${escapeHtml(b.n)}</td>
+            <td class="py-2.5 pr-4">${escapeHtml(b.start)}</td>
+            <td class="py-2.5">${escapeHtml(b.end)}</td>
+          </tr>`).join("")}</tbody>` : "";
+      $("schedule-link-wrap").classList.toggle("hidden", !schedLink);
+      if (schedLink) $("schedule-link").href = schedLink;
+
+      // Contact
+      const items = [];
+      const card = (icon, label, inner) => `
+        <div class="card p-5 flex items-start gap-3">
+          <span class="w-10 h-10 shrink-0 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center text-xl" aria-hidden="true">${icon}</span>
+          <div class="min-w-0"><p class="text-xs text-slate-500">${label}</p><div class="text-sm font-semibold mt-0.5 break-words">${inner}</div></div>
+        </div>`;
+      if (C.phone) items.push(card("📞", "ტელეფონი", `<a class="hover:text-brand-700" href="tel:${escapeHtml(String(C.phone).replace(/[^\d+]/g, ""))}">${escapeHtml(C.phone)}</a>`));
+      if (C.email) items.push(card("✉️", "ელფოსტა", `<a class="hover:text-brand-700" href="mailto:${escapeHtml(C.email)}">${escapeHtml(C.email)}</a>`));
+      if (C.address) {
+        const map = safeUrl(C.mapUrl);
+        items.push(card("📍", "მისამართი", `${escapeHtml(C.address)}${map ? `<a class="block mt-1 text-brand-700 text-xs" href="${escapeHtml(map)}" target="_blank" rel="noopener">რუკაზე ნახვა ↗</a>` : ""}`));
       }
-    ];
+      const fb = safeUrl(C.facebook);
+      if (fb) items.push(card("🌐", "Facebook", `<a class="hover:text-brand-700" href="${escapeHtml(fb)}" target="_blank" rel="noopener">სკოლის გვერდი ↗</a>`));
+      $("contact-section").classList.toggle("hidden", !items.length);
+      $("contact-grid").innerHTML = items.join("");
+
+      updateSecNav();
+    }
+
+    function renderGallery() {
+      const seen = new Set();
+      galleryImages = [];
+      allPosts.forEach(p => parseImages(p.images).forEach(u => {
+        if (!seen.has(u) && galleryImages.length < 24) { seen.add(u); galleryImages.push(u); }
+      }));
+      $("gallery-section").classList.toggle("hidden", galleryImages.length === 0);
+      $("gallery-grid").innerHTML = galleryImages.slice(0, 8).map((url, i) => `
+        <a href="${escapeHtml(url)}" data-gal="${i}" class="block rounded-xl overflow-hidden border border-slate-200 bg-slate-50 aspect-[4/3]">
+          <img src="${escapeHtml(url)}" alt="სკოლის ფოტო ${i + 1}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+        </a>`).join("");
+      updateSecNav();
+    }
 
     function init() {
+      renderSections();
+      renderClubs();
       updateAdminUI();
       renderDepartments();
+      renderPills();
+      updateNav();
+      showSkeletons();
       fetchPosts();
+      bindEvents();
     }
 
-    function updateAdminUI() {
-      const panel = document.getElementById("admin-panel");
-      if (isAdmin) {
-        panel.classList.remove("hidden");
-      } else {
-        panel.classList.add("hidden");
-      }
+    function bindEvents() {
+      document.addEventListener("click", (e) => {
+        const nav = e.target.closest("[data-nav]");
+        if (nav) {
+          filterCategory(nav.dataset.nav);
+          $("mobile-menu").classList.add("hidden");
+          $("menu-btn").setAttribute("aria-expanded", "false");
+          if (nav.dataset.go) scrollToSection(nav.dataset.go);
+          return;
+        }
+        const sc = e.target.closest("[data-scroll]");
+        if (sc) { scrollToSection(sc.dataset.scroll); $("mobile-menu").classList.add("hidden"); return; }
+
+        const close = e.target.closest("[data-close]");
+        if (close) { closeModal(close.dataset.close); return; }
+
+        const view = e.target.closest("[data-view]");
+        if (view) { openViewModal(view.dataset.view); return; }
+        const edit = e.target.closest("[data-edit]");
+        if (edit) { openPostModal(edit.dataset.edit); return; }
+        const del = e.target.closest("[data-delete]");
+        if (del) { deletePost(del.dataset.delete); return; }
+
+        const pill = e.target.closest("[data-pill]");
+        if (pill) { filterCategory(pill.dataset.pill); return; }
+
+        const gal = e.target.closest("[data-gal]");
+        if (gal) { e.preventDefault(); lbImages = galleryImages; openLightbox(Number(gal.dataset.gal)); return; }
+
+        const thumb = e.target.closest("[data-lb]");
+        if (thumb) { e.preventDefault(); openLightbox(Number(thumb.dataset.lb)); return; }
+
+        if (e.target.id === "view-modal") closeModal("view-modal");
+        if (e.target.id === "post-modal") closeModal("post-modal");
+        if (e.target.id === "lightbox") closeLightbox();
+      });
+
+      $("menu-btn").addEventListener("click", () => {
+        const m = $("mobile-menu");
+        m.classList.toggle("hidden");
+        $("menu-btn").setAttribute("aria-expanded", String(!m.classList.contains("hidden")));
+      });
+
+      $("search-input").addEventListener("input", () => { visibleCount = PAGE_SIZE; renderPosts(); });
+      $("load-more").addEventListener("click", () => { visibleCount += PAGE_SIZE; renderPosts(); });
+      $("btn-new-post").addEventListener("click", () => openPostModal());
+      $("btn-logout").addEventListener("click", logoutAdmin);
+      $("btn-admin").addEventListener("click", promptAdminLogin);
+      $("post-form").addEventListener("submit", handleFormSubmit);
+
+      $("lb-close").addEventListener("click", closeLightbox);
+      $("lb-prev").addEventListener("click", () => stepLightbox(-1));
+      $("lb-next").addEventListener("click", () => stepLightbox(1));
+
+      document.addEventListener("keydown", (e) => {
+        if (!$("lightbox").classList.contains("hidden")) {
+          if (e.key === "Escape") closeLightbox();
+          if (e.key === "ArrowLeft") stepLightbox(-1);
+          if (e.key === "ArrowRight") stepLightbox(1);
+          return;
+        }
+        if (e.key === "Escape") { closeModal("view-modal"); closeModal("post-modal"); }
+      });
+
+      const toTop = $("to-top");
+      window.addEventListener("scroll", () => toTop.classList.toggle("hidden", window.scrollY < 600), { passive: true });
+      toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
     }
 
+    /* ---------- admin ---------- */
+    function updateAdminUI() { $("admin-panel").classList.toggle("hidden", !isAdmin); }
     function promptAdminLogin() {
-      if (isAdmin) {
-        document.getElementById("admin-panel").scrollIntoView({ behavior: "smooth" });
-        return;
-      }
+      if (isAdmin) { $("admin-panel").scrollIntoView({ behavior: "smooth" }); return; }
       const pin = prompt("შეიყვანეთ ადმინისტრატორის PIN კოდი:");
       if (pin === ADMIN_PIN_CODE) {
-        isAdmin = true;
-        sessionStorage.setItem("gubi_admin", "true");
-        updateAdminUI();
-        renderPosts();
-      } else if (pin !== null) {
-        alert("არასწორი PIN კოდი!");
-      }
+        isAdmin = true; sessionStorage.setItem("gubi_admin", "true");
+        updateAdminUI(); renderPosts();
+      } else if (pin !== null) { alert("არასწორი PIN კოდი!"); }
+    }
+    function logoutAdmin() {
+      isAdmin = false; sessionStorage.removeItem("gubi_admin");
+      updateAdminUI(); renderPosts();
     }
 
-    function logoutAdmin() {
-      isAdmin = false;
-      sessionStorage.removeItem("gubi_admin");
-      updateAdminUI();
-      renderPosts();
+    /* ---------- data ---------- */
+    function showSkeletons() {
+      $("posts-grid").innerHTML = Array.from({ length: 3 }, () => `
+        <div class="card overflow-hidden">
+          <div class="skeleton h-44"></div>
+          <div class="p-5 space-y-3">
+            <div class="skeleton h-4 w-1/3 rounded"></div>
+            <div class="skeleton h-5 w-4/5 rounded"></div>
+            <div class="skeleton h-3 w-full rounded"></div>
+            <div class="skeleton h-3 w-2/3 rounded"></div>
+          </div>
+        </div>`).join("");
     }
 
     async function fetchPosts() {
-      const loader = document.getElementById("loading-indicator");
-      loader.classList.remove("hidden");
       try {
         const res = await fetch(SCRIPT_URL);
         const data = await res.json();
         allPosts = Array.isArray(data) ? data : [];
         allPosts.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
-        loader.classList.add("hidden");
+        renderPills();
+        renderFeatured();
         renderPosts();
+        renderGallery();
       } catch (err) {
-        loader.innerHTML = `<span class="text-red-600 font-medium">მონაცემების ჩატვირთვა ვერ მოხერხდა. შეამოწმეთ ინტერნეტი ან Apps Script-ის წვდომა.</span>`;
+        $("posts-grid").innerHTML = `
+          <div class="col-span-full card p-10 text-center space-y-3">
+            <p class="text-red-600 font-medium text-sm">მონაცემების ჩატვირთვა ვერ მოხერხდა. შეამოწმეთ ინტერნეტი ან Apps Script-ის წვდომა.</p>
+            <button onclick="showSkeletons(); fetchPosts();" class="px-4 py-2 rounded-xl bg-brand-700 text-white text-sm font-semibold">თავიდან ცდა</button>
+          </div>`;
+        $("featured-card").innerHTML = `<p class="text-sm text-slate-500">სიახლეები დროებით მიუწვდომელია.</p>`;
       }
     }
 
+    /* ---------- filters / nav ---------- */
     function filterCategory(cat) {
-      currentFilter = cat;
-      const titles = {
-        all: "ყველა სიახლე და განცხადება",
-        news: "სასკოლო სიახლეები და ღონისძიებები",
-        club: "რობოტიკისა და პროგრამირების კლუბი „RoboMind“",
-        doc: "საჯარო დოკუმენტები და ელექტრონული რესურსები"
-      };
-      document.getElementById("section-title").textContent = titles[cat] || titles.all;
-
-      document.querySelectorAll(".nav-btn").forEach(btn => {
-        btn.classList.remove("bg-white", "text-blue-700", "shadow-sm");
-        btn.classList.add("text-slate-600");
-      });
-      const activeBtn = document.getElementById("nav-" + cat);
-      if (activeBtn) {
-        activeBtn.classList.add("bg-white", "text-blue-700", "shadow-sm");
-        activeBtn.classList.remove("text-slate-600");
-      }
-
+      currentFilter = CATEGORIES[cat] ? cat : "all";
+      visibleCount = PAGE_SIZE;
+      $("section-title").textContent = CATEGORIES[currentFilter].title;
+      updateNav();
+      renderPills();
       renderPosts();
     }
-
-    function scrollToSection(id) {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    function updateNav() {
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const on = btn.dataset.nav === currentFilter;
+        btn.classList.toggle("bg-brand-50", on);
+        btn.classList.toggle("text-brand-700", on);
+        btn.classList.toggle("font-semibold", on);
+        btn.classList.toggle("text-slate-600", !on);
+      });
     }
+    function renderPills() {
+      const counts = { all: allPosts.length, news: 0, club: 0, doc: 0 };
+      allPosts.forEach(p => { if (counts[p.category] !== undefined) counts[p.category]++; });
+      $("filter-pills").innerHTML = Object.keys(CATEGORIES).map(k => `
+        <button data-pill="${k}" role="tab" aria-selected="${k === currentFilter}"
+          class="px-4 py-2 rounded-full border border-slate-200 bg-white hover:border-brand-600 transition ${k === currentFilter ? "pill-active" : "text-slate-700"}">
+          ${CATEGORIES[k].label} <span class="opacity-60 text-xs ml-1">${counts[k]}</span>
+        </button>`).join("");
+    }
+    function scrollToSection(id) { $(id)?.scrollIntoView({ behavior: "smooth" }); }
 
-    function parseImages(imgField) {
-      if (!imgField) return [];
-      return String(imgField)
-        .split(",")
-        .map(s => s.trim())
-        .filter(s => s.startsWith("http"));
+    /* ---------- render ---------- */
+    function renderFeatured() {
+      const p = allPosts[0];
+      const box = $("featured-card");
+      if (!p) { box.innerHTML = `<p class="text-sm text-slate-500">ჯერ სიახლეები არ დამატებულა.</p>`; return; }
+      box.className = "card card-hover p-5 flex flex-col justify-between cursor-pointer";
+      box.dataset.view = p.id;
+      box.innerHTML = `
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-1 rounded-lg">ბოლო სიახლე</span>
+            <span class="text-xs text-slate-400">${escapeHtml(formatDate(p.date))}</span>
+          </div>
+          <h3 class="text-base font-bold leading-snug line-clamp-2">${escapeHtml(p.title)}</h3>
+          <p class="text-xs sm:text-sm text-slate-600 line-clamp-2 leading-relaxed">${escapeHtml(p.content)}</p>
+        </div>
+        <span class="mt-4 text-sm font-semibold text-brand-700">სრულად ნახვა →</span>`;
     }
 
     function renderPosts() {
-      const grid = document.getElementById("posts-grid");
-      const query = (document.getElementById("search-input").value || "").toLowerCase().trim();
+      const grid = $("posts-grid");
+      const q = ($("search-input").value || "").toLowerCase().trim();
 
-      const filtered = allPosts.filter(post => {
-        const matchesCat = currentFilter === "all" || post.category === currentFilter;
-        const matchesSearch = !query ||
-          String(post.title || "").toLowerCase().includes(query) ||
-          String(post.content || "").toLowerCase().includes(query) ||
-          String(post.subCategory || "").toLowerCase().includes(query);
-        return matchesCat && matchesSearch;
+      const filtered = allPosts.filter(p => {
+        const okCat = currentFilter === "all" || p.category === currentFilter;
+        const okQ = !q || [p.title, p.content, p.subCategory].some(f => String(f || "").toLowerCase().includes(q));
+        return okCat && okQ;
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bento-card p-10 text-center text-slate-500 text-sm">ჩანაწერები ვერ მოიძებნა.</div>`;
+        grid.innerHTML = `
+          <div class="col-span-full card p-12 text-center">
+            <div class="text-4xl mb-3" aria-hidden="true">🔍</div>
+            <p class="text-slate-600 text-sm">ჩანაწერები ვერ მოიძებნა.</p>
+          </div>`;
+        $("load-more-wrap").classList.add("hidden");
         return;
       }
 
-      grid.innerHTML = filtered.map(post => {
+      const shown = filtered.slice(0, visibleCount);
+      $("load-more-wrap").classList.toggle("hidden", shown.length >= filtered.length);
+
+      grid.innerHTML = shown.map((post, i) => {
         const images = parseImages(post.images);
-        const coverImg = images[0] || "";
-        const badgeStyles = {
-          news: "bg-blue-50 text-blue-700",
-          club: "bg-emerald-50 text-emerald-700",
-          doc: "bg-purple-50 text-purple-700"
-        };
-        const badgeClass = badgeStyles[post.category] || "bg-slate-100 text-slate-700";
-        const label = post.subCategory || (post.category === "club" ? "RoboMind" : post.category === "doc" ? "დოკუმენტი" : "სიახლე");
+        const cover = images[0] || "";
+        const c = catInfo(post);
+        const label = post.subCategory || (post.category === "club" ? "კლუბი" : post.category === "doc" ? "დოკუმენტი" : "სიახლე");
+        const id = escapeHtml(post.id);
+
+        const media = cover
+          ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(post.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+             ${images.length > 1 ? `<span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-xs font-medium">📷 ${images.length}</span>` : ""}`
+          : `<div class="w-full h-full bg-gradient-to-br ${c.grad || "from-brand-700 to-brand-900"} flex items-center justify-center text-5xl opacity-95" aria-hidden="true">${c.icon || "📰"}</div>`;
 
         return `
-          <article class="bento-card overflow-hidden flex flex-col justify-between">
+          <article class="card card-hover overflow-hidden flex flex-col justify-between group fade-up" style="animation-delay:${Math.min(i, 8) * 40}ms">
             <div>
-              ${coverImg ? `
-                <div class="relative h-48 bg-slate-100 overflow-hidden cursor-pointer" onclick="openViewModal('${post.id}')">
-                  <img src="${coverImg}" alt="${escapeHtml(post.title)}" class="w-full h-full object-cover hover:scale-105 transition duration-300">
-                  ${images.length > 1 ? `<span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-xs font-medium">+${images.length - 1} ფოტო</span>` : ""}
-                </div>
-              ` : ""}
-
+              <div class="relative h-48 bg-slate-100 overflow-hidden cursor-pointer" data-view="${id}">${media}</div>
               <div class="p-5 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${badgeClass}">${escapeHtml(label)}</span>
-                  <span class="text-xs text-slate-400 font-medium">${escapeHtml(String(post.date || ""))}</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${c.badge || "bg-slate-100 text-slate-700"}">${escapeHtml(label)}</span>
+                  <span class="text-xs text-slate-400">${escapeHtml(formatDate(post.date))}</span>
                 </div>
-
-                <h3 onclick="openViewModal('${post.id}')" class="text-base font-bold text-slate-900 hover:text-blue-700 cursor-pointer leading-snug">
-                  ${escapeHtml(post.title)}
-                </h3>
-
-                <p class="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
-                  ${escapeHtml(post.content)}
-                </p>
+                <h3 data-view="${id}" class="text-base font-bold leading-snug cursor-pointer group-hover:text-brand-700 transition">${escapeHtml(post.title)}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">${escapeHtml(post.content)}</p>
               </div>
             </div>
-
             <div class="px-5 py-3.5 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between gap-2">
-              <button onclick="openViewModal('${post.id}')" class="text-xs font-semibold text-blue-700 hover:text-blue-800">
-                სრულად ნახვა →
-              </button>
-
+              <button data-view="${id}" class="text-xs font-semibold text-brand-700 hover:text-brand-900">სრულად ნახვა →</button>
               ${isAdmin ? `
                 <div class="flex items-center gap-2">
-                  <button onclick="openPostModal('${post.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 hover:bg-amber-200 text-xs font-semibold">
-                    რედაქტირება
-                  </button>
-                  <button onclick="deletePost('${post.id}')" class="px-2.5 py-1 rounded-lg bg-red-100 text-red-700 hover:bg-red-200 text-xs font-semibold">
-                    წაშლა
-                  </button>
-                </div>
-              ` : ""}
+                  <button data-edit="${id}" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 hover:bg-amber-200 text-xs font-semibold">რედაქტირება</button>
+                  <button data-delete="${id}" class="px-2.5 py-1 rounded-lg bg-red-100 text-red-700 hover:bg-red-200 text-xs font-semibold">წაშლა</button>
+                </div>` : ""}
             </div>
-          </article>
-        `;
+          </article>`;
       }).join("");
     }
 
     function renderDepartments() {
-      const container = document.getElementById("departments-container");
-      container.innerHTML = DEPARTMENTS.map((dept, idx) => `
-        <div class="bento-card overflow-hidden">
-          <button onclick="toggleDept(${idx})" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50/70 transition">
-            <span class="font-bold text-sm sm:text-base text-slate-900">${dept.title}</span>
-            <span id="dept-icon-${idx}" class="text-slate-400 font-bold text-lg transition-transform">+</span>
+      $("departments-container").innerHTML = DEPARTMENTS.map((d, i) => `
+        <div class="card overflow-hidden">
+          <button data-dept="${i}" class="w-full px-5 py-4 flex items-center gap-3 text-left hover:bg-slate-50 transition" aria-expanded="false">
+            <span class="w-10 h-10 shrink-0 rounded-xl bg-brand-50 flex items-center justify-center text-xl" aria-hidden="true">${d.icon}</span>
+            <span class="flex-1 font-bold text-sm sm:text-[15px]">${d.title}</span>
+            <span class="dept-icon text-slate-400 font-bold text-xl w-5 text-center">+</span>
           </button>
-          <div id="dept-body-${idx}" class="hidden px-5 pb-4 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100">
-            ${dept.desc}
-          </div>
-        </div>
-      `).join("");
+          <div class="dept-body"><div><p class="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">${d.desc}</p></div></div>
+        </div>`).join("");
+
+      $("departments-container").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-dept]");
+        if (!btn) return;
+        const body = btn.nextElementSibling;
+        const open = body.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(open));
+        btn.querySelector(".dept-icon").textContent = open ? "−" : "+";
+      });
     }
 
-    function toggleDept(idx) {
-      const body = document.getElementById(`dept-body-${idx}`);
-      const icon = document.getElementById(`dept-icon-${idx}`);
-      const isHidden = body.classList.contains("hidden");
-      body.classList.toggle("hidden");
-      icon.textContent = isHidden ? "−" : "+";
-    }
-
+    /* ---------- modals ---------- */
     function openViewModal(id) {
       const post = allPosts.find(p => String(p.id) === String(id));
       if (!post) return;
+      const c = catInfo(post);
 
-      document.getElementById("view-badge").textContent = post.subCategory || post.category;
-      document.getElementById("view-date").textContent = post.date || "";
-      document.getElementById("view-title").textContent = post.title || "";
-      document.getElementById("view-content").textContent = post.content || "";
+      const badge = $("view-badge");
+      badge.textContent = post.subCategory || c.label || post.category;
+      badge.className = "px-2.5 py-1 rounded-lg text-xs font-semibold " + (c.badge || "bg-brand-50 text-brand-700");
+      $("view-date").textContent = formatDate(post.date);
+      $("view-title").textContent = post.title || "";
+      $("view-content").textContent = post.content || "";
 
-      const linkWrap = document.getElementById("view-link-wrap");
-      const linkEl = document.getElementById("view-link");
-      if (post.link) {
-        linkEl.href = post.link;
-        linkWrap.classList.remove("hidden");
-      } else {
-        linkWrap.classList.add("hidden");
-      }
+      const link = safeUrl(post.link);
+      $("view-link-wrap").classList.toggle("hidden", !link);
+      if (link) $("view-link").href = link;
 
-      const images = parseImages(post.images);
-      const gallery = document.getElementById("view-gallery");
-      gallery.innerHTML = images.map(url => `
-        <a href="${url}" target="_blank" rel="noopener" class="block rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
-          <img src="${url}" alt="ფოტო" class="w-full h-60 object-cover hover:opacity-95 transition">
-        </a>
-      `).join("");
+      lbImages = parseImages(post.images);
+      $("view-gallery").innerHTML = lbImages.map((url, i) => `
+        <a href="${escapeHtml(url)}" data-lb="${i}" class="block rounded-xl overflow-hidden border border-slate-200 bg-slate-50 aspect-[4/3]">
+          <img src="${escapeHtml(url)}" alt="ფოტო ${i + 1}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+        </a>`).join("");
 
-      document.getElementById("view-modal").classList.remove("hidden");
+      $("view-modal").classList.remove("hidden");
+      lockScroll();
     }
 
-    function closeViewModal() {
-      document.getElementById("view-modal").classList.add("hidden");
+    function openLightbox(i) { lbIndex = i; updateLightbox(); $("lightbox").classList.remove("hidden"); lockScroll(); }
+    function closeLightbox() { $("lightbox").classList.add("hidden"); unlockScroll(); }
+    function stepLightbox(d) { lbIndex = (lbIndex + d + lbImages.length) % lbImages.length; updateLightbox(); }
+    function updateLightbox() {
+      $("lb-img").src = lbImages[lbIndex] || "";
+      $("lb-count").textContent = `${lbIndex + 1} / ${lbImages.length}`;
+      const multi = lbImages.length > 1;
+      $("lb-prev").classList.toggle("hidden", !multi);
+      $("lb-next").classList.toggle("hidden", !multi);
     }
+
+    function closeModal(id) { $(id).classList.add("hidden"); unlockScroll(); }
 
     function openPostModal(id = null) {
-      const form = document.getElementById("post-form");
-      form.reset();
-      document.getElementById("edit-id").value = "";
-
+      $("post-form").reset();
+      $("edit-id").value = "";
       if (id) {
         const post = allPosts.find(p => String(p.id) === String(id));
         if (!post) return;
-        document.getElementById("modal-heading").textContent = "ჩანაწერის რედაქტირება";
-        document.getElementById("edit-id").value = post.id;
-        document.getElementById("post-category").value = post.category || "news";
-        document.getElementById("post-subcategory").value = post.subCategory || "";
-        document.getElementById("post-title").value = post.title || "";
-        document.getElementById("post-date").value = post.date || "";
-        document.getElementById("post-content").value = post.content || "";
-        document.getElementById("post-link").value = post.link || "";
-        document.getElementById("post-existing-images").value = post.images || "";
+        $("modal-heading").textContent = "ჩანაწერის რედაქტირება";
+        $("edit-id").value = post.id;
+        $("post-category").value = post.category || "news";
+        $("post-subcategory").value = post.subCategory || "";
+        $("post-title").value = post.title || "";
+        $("post-date").value = String(post.date || "").slice(0, 10);
+        $("post-content").value = post.content || "";
+        $("post-link").value = post.link || "";
+        $("post-existing-images").value = post.images || "";
       } else {
-        document.getElementById("modal-heading").textContent = "ახალი ჩანაწერის დამატება";
-        document.getElementById("post-date").value = new Date().toISOString().split("T")[0];
+        $("modal-heading").textContent = "ახალი ჩანაწერის დამატება";
+        $("post-date").value = new Date().toISOString().split("T")[0];
       }
-
-      document.getElementById("post-modal").classList.remove("hidden");
+      $("post-modal").classList.remove("hidden");
+      lockScroll();
     }
 
-    function closePostModal() {
-      document.getElementById("post-modal").classList.add("hidden");
-    }
-
+    /* ---------- save / delete ---------- */
     function fileToBase64(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = () => {
-          const base64 = reader.result.split(",")[1];
-          resolve({ name: file.name, mimeType: file.type, base64 });
-        };
+        reader.onload = () => resolve({ name: file.name, mimeType: file.type, base64: reader.result.split(",")[1] });
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
@@ -603,44 +889,33 @@
 
     async function handleFormSubmit(e) {
       e.preventDefault();
-      const btn = document.getElementById("submit-btn");
+      const btn = $("submit-btn");
       btn.disabled = true;
       btn.textContent = "ინახება...";
-
       try {
-        const editId = document.getElementById("edit-id").value;
-        const fileInput = document.getElementById("post-files");
-        const filesArray = Array.from(fileInput.files || []);
-        const encodedFiles = await Promise.all(filesArray.map(fileToBase64));
-
-        const existingImagesRaw = document.getElementById("post-existing-images").value;
-        const existingImages = existingImagesRaw
-          .split(",")
-          .map(s => s.trim())
-          .filter(s => s.startsWith("http"));
+        const editId = $("edit-id").value;
+        const files = Array.from($("post-files").files || []);
+        const encodedFiles = await Promise.all(files.map(fileToBase64));
+        const existingImages = $("post-existing-images").value.split(",").map(s => s.trim()).filter(s => /^https?:\/\//i.test(s));
 
         const payload = {
           pin: ADMIN_PIN_CODE,
           action: editId ? "edit" : "add",
           id: editId || String(Date.now()),
-          category: document.getElementById("post-category").value,
-          subCategory: document.getElementById("post-subcategory").value.trim(),
-          title: document.getElementById("post-title").value.trim(),
-          date: document.getElementById("post-date").value,
-          content: document.getElementById("post-content").value.trim(),
-          link: document.getElementById("post-link").value.trim(),
+          category: $("post-category").value,
+          subCategory: $("post-subcategory").value.trim(),
+          title: $("post-title").value.trim(),
+          date: $("post-date").value,
+          content: $("post-content").value.trim(),
+          link: $("post-link").value.trim(),
           images: existingImages,
           files: encodedFiles
         };
 
-        const res = await fetch(SCRIPT_URL, {
-          method: "POST",
-          body: JSON.stringify(payload)
-        });
+        const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
         const result = await res.json();
-
         if (result.status === "success") {
-          closePostModal();
+          closeModal("post-modal");
           await fetchPosts();
         } else {
           alert("შეცდომა: " + (result.message || "ვერ შეინახა"));
@@ -658,29 +933,14 @@
       try {
         const res = await fetch(SCRIPT_URL, {
           method: "POST",
-          body: JSON.stringify({
-            pin: ADMIN_PIN_CODE,
-            action: "delete",
-            id: String(id)
-          })
+          body: JSON.stringify({ pin: ADMIN_PIN_CODE, action: "delete", id: String(id) })
         });
         const result = await res.json();
-        if (result.status === "success") {
-          await fetchPosts();
-        } else {
-          alert("წაშლა ვერ მოხერხდა: " + (result.message || ""));
-        }
+        if (result.status === "success") await fetchPosts();
+        else alert("წაშლა ვერ მოხერხდა: " + (result.message || ""));
       } catch (err) {
         alert("შეცდომა წაშლისას: " + err.message);
       }
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
     }
 
     init();
